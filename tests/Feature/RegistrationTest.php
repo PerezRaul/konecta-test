@@ -25,8 +25,8 @@ final class RegistrationTest extends TestCase
         $response = $this->post(route('register.store'), [
             'name' => 'Alex Morgan',
             'email' => 'ALEX@example.com',
-            'password' => 'correct-horse-battery',
-            'password_confirmation' => 'correct-horse-battery',
+            'password' => 'passwordExample2026',
+            'password_confirmation' => 'passwordExample2026',
         ]);
 
         $response->assertRedirect(route('dashboard'));
@@ -53,8 +53,8 @@ final class RegistrationTest extends TestCase
             ->post(route('register.store'), [
                 'name' => '',
                 'email' => 'EXISTING@example.com',
-                'password' => 'short',
-                'password_confirmation' => 'different',
+                'password' => 'passwordShort1',
+                'password_confirmation' => 'passwordDifferent2',
             ])
             ->assertRedirect(route('register'))
             ->assertSessionHasErrors(['name', 'email', 'password']);
